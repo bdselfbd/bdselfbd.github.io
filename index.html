@@ -61,6 +61,25 @@ body.pv header,body.pv nav,body.pv main{display:none}
 body.pv #pv{display:block;max-width:760px;margin:0 auto;padding:18px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:100;max-width:90vw}
 @media print{html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#999;--acc:#000;--gold:#555}#lock,nav,header,.credit,.noprint{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}}
+
+/* ===== নতুন ড্যাশবোর্ড ডিজাইন ===== */
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 10%,var(--bg)),var(--bg) 320px)}
+header{margin-top:14px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#0b3d2a));color:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 12px 28px color-mix(in srgb,var(--acc) 35%,transparent)}
+header h1{color:#fff;font-size:32px}
+header p{color:rgba(255,255,255,.85)}
+header .b.g{color:#fff;border-color:rgba(255,255,255,.6)}
+nav{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:none}
+.card{border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.06);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+button.b,.b{border-radius:10px}
+.dash-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 22%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:18px;padding:18px;margin-bottom:14px}
+.dash-hero h2{margin:0 0 4px;font-size:23px}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dash-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--dc,var(--acc));border-radius:16px;padding:16px 14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .15s}
+.dash-card:active{transform:scale(.97)}
+.dash-card .ic{font-size:26px}
+.dash-card .num{font-family:"Noto Serif Bengali",serif;font-size:30px;font-weight:700;color:var(--dc,var(--acc));line-height:1.2}
+.dash-card .lb{color:var(--mute);font-size:15px;font-weight:600}
+@media print{.dash-grid{display:none}}
 </style>
 </head>
 <body>
@@ -81,8 +100,8 @@ try{var s=localStorage.getItem(KEY);if(s){var p=JSON.parse(s);if(p&&typeof p==="
 function save(){D._m=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){return false}}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var TABC=["#d62828","#1b9e4b","#1e5bd8","#f08a00","#8e24aa","#00a3a3","#e91e63","#6d4c41","#5c6bc0","#7cb342"];
-var TABS=[["cv","সিভি"],["results","মাদ্রাসা ফলাফল"],["kitab","জামাতের কিতাব"],["markazi","মারকাজী ইমতিহান"],["books","মাকতাবাতুস সরকার"]];
-var tab="cv",q="",sub="",mask={},opened={};
+var TABS=[["dash","ড্যাশবোর্ড"],["cv","সিভি"],["results","মাদ্রাসা ফলাফল"],["kitab","জামাতের কিতাব"],["markazi","মারকাজী ইমতিহান"],["books","মাকতাবাতুস সরকার"]];
+var tab="dash",q="",sub="",mask={},opened={};
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},4500)}
 function askC(m,fn){var d=document.getElementById("cdlg");document.getElementById("cmsg").textContent=m;document.getElementById("cyes").onclick=function(){d.close();fn()};document.getElementById("cno").onclick=function(){d.close()};d.showModal()}
 var CVF=[["name","নাম"],["father","পিতার নাম"],["mother","মাতার নাম"],["dob","জন্ম তারিখ"],["phone","মোবাইল"],["email","ইমেইল"],["addr","ঠিকানা","t"],["edu","শিক্ষাগত যোগ্যতা","t"],["exp","অভিজ্ঞতা","t"],["skill","দক্ষতা ও আগ্রহ","t"],["more","অন্যান্য তথ্য","t"]];
@@ -96,7 +115,23 @@ function draw(){
 hdrBtns();bkBtns();
 document.getElementById("tabs").innerHTML=TABS.map(function(t,i){var c=TABC[i%TABC.length];return'<button role="tab" style="--tc:'+c+'" aria-selected="'+(t[0]===tab)+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");var ai=0;TABS.forEach(function(t,i){if(t[0]===tab)ai=i});document.getElementById("main")&&(document.getElementById("main").style.borderTop="4px solid "+TABC[ai%TABC.length]);
 var m=document.getElementById("main");
-if(tab==="cv")m.innerHTML=cvView();else m.innerHTML=listView(tab);
+if(tab==="dash")m.innerHTML=dashView();else if(tab==="cv")m.innerHTML=cvView();else m.innerHTML=listView(tab);
+}
+function dashView(){
+var nm=(D.cv&&D.cv.name)?esc(D.cv.name):"";
+var cards=[
+["cv","🪪","সিভি",nm?"তথ্য দেওয়া আছে":"তথ্য দিন","#d62828"],
+["results","🎓","মাদ্রাসা ফলাফল",bn((D.results||[]).length)+"টি ফলাফল","#1b9e4b"],
+["kitab","📚","জামাতের কিতাব",bn((D.kitab||[]).length)+"টি কিতাব","#1e5bd8"],
+["markazi","📝","মারকাজী ইমতিহান",bn((D.markazi||[]).length)+"টি ফলাফল","#f08a00"],
+["books","📖","মাকতাবাতুস সরকার",bn((D.books||[]).length)+"টি কিতাব","#8e24aa"],
+["lugat","🔤","লুগাতাত",bn((D.lugat||[]).length)+"টি শব্দ","#00a3a3"]
+];
+var h='<div class="dash-hero"><h2>আসসালামু আলাইকুম'+(nm?", "+nm:"")+' 👋</h2><p class="k" style="margin:0">আপনার সিভি, ফলাফল ও কিতাবের সব তথ্য এক জায়গায়। নিচের যেকোনো কার্ডে চাপ দিলেই সেই অংশ খুলবে।</p></div>';
+h+='<div class="dash-grid">'+cards.map(function(c){
+return '<button type="button" class="dash-card" style="--dc:'+c[4]+'" onclick="setTab(\''+c[0]+'\')"><div class="ic">'+c[1]+'</div><div class="lb">'+c[2]+'</div><div class="num">'+c[3].split(" ")[0]+'</div><div class="k">'+c[3]+'</div></button>';
+}).join("")+'</div>';
+return h;
 }
 function editCV(){
 var h="<h2>সিভির তথ্য</h2>"+CVF.map(function(f){var v=esc(D.cv[f[0]]);return"<label>"+f[1]+"</label>"+(f[2]?'<textarea rows="3" name="'+f[0]+'">'+v+"</textarea>":'<input name="'+f[0]+'" value="'+v+'">')}).join("");
