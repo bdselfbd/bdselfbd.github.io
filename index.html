@@ -113,7 +113,8 @@ books:{title:"কিতাব",f:[["name","কিতাবের নাম"],["a
 function setTab(t){tab=t;q="";sub="";delete opened.doc_bc;delete opened.doc_nid;draw()}
 function draw(){
 hdrBtns();bkBtns();
-document.getElementById("tabs").innerHTML=TABS.map(function(t,i){var c=TABC[i%TABC.length];return'<button role="tab" style="--tc:'+c+'" aria-selected="'+(t[0]===tab)+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");var ai=0;TABS.forEach(function(t,i){if(t[0]===tab)ai=i});document.getElementById("main")&&(document.getElementById("main").style.borderTop="4px solid "+TABC[ai%TABC.length]);
+var TABICON={dash:"🏠",cv:"🪪",results:"🎓",kitab:"📚",markazi:"📝",books:"📖",lugat:"🔤",ids:"🆔",files:"🗂️"};
+document.getElementById("tabs").innerHTML=TABS.map(function(t,i){var c=TABC[i%TABC.length];return'<button role="tab" style="--tc:'+c+'" aria-selected="'+(t[0]===tab)+'" onclick="setTab(\''+t[0]+'\')">'+(TABICON[t[0]]||"⭐")+" "+t[1]+'</button>'}).join("");var ai=0;TABS.forEach(function(t,i){if(t[0]===tab)ai=i});document.getElementById("main")&&(document.getElementById("main").style.borderTop="4px solid "+TABC[ai%TABC.length]);
 var m=document.getElementById("main");
 if(tab==="dash")m.innerHTML=dashView();else if(tab==="cv")m.innerHTML=cvView();else m.innerHTML=listView(tab);
 }
