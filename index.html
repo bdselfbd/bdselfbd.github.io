@@ -437,7 +437,7 @@ S.themePrev=cur;S.theme=T;applyTheme();save();dlg.close();draw();toast(typeof r.
 function thUndo(){var S=D.set=D.set||{};if(S.themePrev===undefined){toast("ফেরানোর মতো আগের ডিজাইন নেই");return}var c=JSON.stringify(S.theme||{});S.theme=JSON.parse(S.themePrev);S.themePrev=c;applyTheme();save();dlg.close();draw();toast("আগের ডিজাইন ফিরেছে")}
 function thReset(){askC("সব ডিজাইন বদল মুছে আসল ডিজাইনে ফিরবেন?",function(){var S=D.set=D.set||{};S.themePrev=JSON.stringify(S.theme||{});S.theme={};applyTheme();save();dlg.close();draw();toast("আসল ডিজাইনে ফিরেছে")})}
 /* ফাইল ভান্ডার: ফাইলের ভেতরের তথ্য দিয়ে খোঁজা */
-BASE.push(["files","ফাইল"]);D.files=D.files||[];
+/* ফাইল বাটন বাদ দেওয়া হয়েছে */D.files=D.files||[];
 var FI=[],FE=-1,fq="",fBusy=false;
 function nz(s){return String(s==null?"":s).toLowerCase().replace(/[\u200c\u200d]/g,"").replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)}).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/\s+/g," ").trim()}
 function fTerms(){return nz(fq).split(" ").filter(Boolean)}
