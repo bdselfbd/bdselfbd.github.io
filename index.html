@@ -95,7 +95,7 @@ button.b,.b{border-radius:10px}
 <div id="toast" role="status" hidden></div>
 <script>
 var KEY="amar-khata-v1";
-function freshD(){return{cv:{},kitab:[],results:[],markazi:[],ids:[],books:[],lugat:[],set:{},jamats:["দাওরা","মিশকাত","হেদায়া","শরহে বেকায়া","শরহে জামি","কাফিয়া","হেদায়েতুন্নাহু","জামাত ৮","জামাত ৯","জামাত ১০","জামাত ১১"]}}var D=freshD();
+function freshD(){return{cv:{},kitab:[],results:[],markazi:[],ids:[],books:[],lugat:[],set:{},jamats:["দাওরা","মিশকাত","হেদায়া","শরহে বেকায়া","শরহে জামি","কাফিয়া","হেদায়েতুন্নাহু","নাহবেমির","মিজান","ফারসি পহেলী","উর্দু কায়দা"]}}var D=freshD();
 try{var s=localStorage.getItem(KEY);if(s){var p=JSON.parse(s);if(p&&typeof p==="object")D=Object.assign(D,p)}}catch(e){}
 function save(){D._m=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){return false}}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
